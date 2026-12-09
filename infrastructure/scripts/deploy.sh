@@ -39,7 +39,7 @@ mark_live() {
 
 healthy() {
   for _ in $(seq 1 45); do
-    if curl -fsk --max-time 5 --resolve "$HEALTH_HOST:443:127.0.0.1" "https://$HEALTH_HOST/api/v1/health/" >/dev/null; then
+    if curl -fsk --max-time 5 --resolve "$HEALTH_HOST:8443:127.0.0.1" "https://$HEALTH_HOST:8443/api/v1/health/" >/dev/null; then
       return 0
     fi
     sleep 2
